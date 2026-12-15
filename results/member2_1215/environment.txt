@@ -1,0 +1,25 @@
+2026-12-15T00:24:20+08:00
+Tue Dec 15 00:24:20 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.105.08             Driver Version: 580.105.08     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4090 D      On  |   00000000:02:00.0 Off |                  Off |
+| 30%   28C    P8             20W /  425W |       0MiB /  24564MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0] 2.8.0+cu128 12.8 NVIDIA GeForce RTX 4090 D 4.57.3
+2f8e927378f5a7d236706cc5f9ea47afbc50bafbe626286f2113f5f967263cb7  src/inference_labs/lab01_quant.py
+164cc57842ea93eeaff03bd2fd2a2ed99a38866f2dcbf1d493106c50093870eb  src/inference_labs/kv_cases.py
+d9dd10551383a54e4b24ce01cef060d5de24d17cc0e8716c2fd503b72ba6fadb  src/inference_labs/cli.py
