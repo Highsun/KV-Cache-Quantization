@@ -1,0 +1,1 @@
+/root/autodl-tmp/kv01-env/bin/python -m inference_labs serve --inputs /root/autodl-tmp/KV-Cache-Quantization/results/service-run-dv6hinpb/input.json --tokens 64 --repeats 3 --apc off --seed 42 --label bf16 --output /root/autodl-tmp/KV-Cache-Quantization/results/service-run-dv6hinpb/bf16.json

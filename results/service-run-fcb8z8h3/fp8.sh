@@ -1,0 +1,1 @@
+/root/autodl-tmp/kv01-vllm/bin/vllm serve /root/autodl-tmp/models/qwen3-4b --served-model-name Qwen/Qwen3-4B --dtype bfloat16 --kv-cache-dtype fp8_e4m3 --kv-cache-memory-bytes 4294967296 --block-size 16 --max-model-len 4608 --tensor-parallel-size 1 --generation-config vllm --no-enable-prefix-caching --host 127.0.0.1 --port 8000

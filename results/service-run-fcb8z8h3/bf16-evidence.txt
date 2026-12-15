@@ -1,0 +1,4 @@
+(EngineCore pid=2995) INFO 12-15 19:04:04 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=2995) INFO 12-15 19:04:49 [kv_cache_utils.py:2327] GPU KV cache size: 29,120 tokens, Maximum concurrency for 4,608 tokens per request: 6.32x
+(APIServer pid=2929) INFO 12-15 19:05:11 [factories.py:89] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=2929) INFO 12-15 19:05:12 [launcher.py:195] Route: /scale_elastic_ep, Methods: POST

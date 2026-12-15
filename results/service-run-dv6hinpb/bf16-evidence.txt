@@ -1,0 +1,3 @@
+(EngineCore pid=4279) INFO 12-15 19:12:31 [kv_cache_utils.py:2327] GPU KV cache size: 29,120 tokens, Maximum concurrency for 4,608 tokens per request: 6.32x
+(APIServer pid=4233) INFO 12-15 19:12:58 [factories.py:89] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=4233) INFO 12-15 19:12:58 [launcher.py:195] Route: /scale_elastic_ep, Methods: POST
