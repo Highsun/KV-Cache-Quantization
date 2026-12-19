@@ -1,0 +1,2256 @@
+{
+  "checks": [
+    {
+      "check": "01-local.json completed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json matrix",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json limits",
+      "passed": true,
+      "detail": "{'k_rel_l2': 0.1, 'v_rel_l2': 0.1, 'attention_rel_l2': 0.5}"
+    },
+    {
+      "check": "01-local.json 512-layer-0-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-0-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-18-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 512-layer-35-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-0-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-18-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 2048-layer-35-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-0-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-18-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local.json 4096-layer-35-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json completed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json matrix",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json limits",
+      "passed": true,
+      "detail": "{'k_rel_l2': 0.2, 'v_rel_l2': 0.2, 'attention_rel_l2': 0.5}"
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-0-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-18-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 512-layer-35-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-0-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-18-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 2048-layer-35-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-0-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-18-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-bf16 shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-bf16 attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-bf16 bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-tensor shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-tensor encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-tensor decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-tensor decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-tensor bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-tensor correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-tensor k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-tensor v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-tensor attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-head shapes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-head encode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-head decode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-head decode_then_attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-head bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-head correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-head k_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-head v_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "01-local-e5m2.json 4096-layer-35-head attention_rel_l2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "two formats identical requests",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "service input byte identical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 service completed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 original requests",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 case ids",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-512 repeats",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-512 round1 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-512 round1 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-512 round2 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-512 round2 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-512 round3 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-512 round3 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-2048 repeats",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-2048 round1 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-2048 round1 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-2048 round2 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-2048 round2 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-2048 round3 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-2048 round3 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-4096 repeats",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-4096 round1 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-4096 round1 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-4096 round2 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-4096 round2 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-4096 round3 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 length-4096 round3 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "shared service tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "shared service repeats",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "shared service seed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "shared service served_model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "shared service apc",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "shared service base_url",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 service completed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 original requests",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 case ids",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-512 repeats",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-512 round1 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-512 round1 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-512 round2 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-512 round2 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-512 round3 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-512 round3 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-2048 repeats",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-2048 round1 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-2048 round1 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-2048 round2 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-2048 round2 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-2048 round3 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-2048 round3 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-4096 repeats",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-4096 round1 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-4096 round1 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-4096 round2 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-4096 round2 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-4096 round3 tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 length-4096 round3 timing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "shared service tokens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "shared service repeats",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "shared service seed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "shared service served_model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "shared service apc",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "shared service base_url",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "launch differs only kv dtype",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bf16 actual backend/version/capacity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fp8 actual backend/version/capacity",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "hashes": {
+    "results/member2_1215/01-local.json": "d355aad6d318a439d719d3a7c0f85ac2359053fdef4a952ed36a2725235d1281",
+    "results/member2_1215/01-local-e5m2.json": "2db1e7a9b2b41d136ac3452076bc41a9811da4e6ac59b7007f0f2cd5a40700df",
+    "results/service-run-dv6hinpb/input.json": "d355aad6d318a439d719d3a7c0f85ac2359053fdef4a952ed36a2725235d1281",
+    "results/service-run-dv6hinpb/bf16.json": "0c387feea6aec858cac4b90e042e703f63df9631330b6622003009af6494560f",
+    "results/service-run-dv6hinpb/fp8.json": "357f100fbf74b2946a5249410dc9bf9260e3383fe7c86891c030a0af190ea341"
+  }
+}

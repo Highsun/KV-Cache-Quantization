@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/uuovo/Documents/Codex/2026-12-11/referenced-chatgpt-conversation-this-is-an/work/kv-course/../kv312/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/uuovo/Documents/Codex/2026-12-11/referenced-chatgpt-conversation-this-is-an/work/kv-course
+configfile: pyproject.toml
+collecting ... collected 22 items
+
+tests/student/test_lab01.py::test_real_fp8_storage_and_zero_head[float8_e4m3fn] PASSED [  4%]
+tests/student/test_lab01.py::test_real_fp8_storage_and_zero_head[float8_e5m2] PASSED [  9%]
+tests/student/test_lab01.py::test_rejects_nonfinite PASSED               [ 13%]
+tests/student/test_lab01.py::test_clipped_input_is_scored_against_original_k PASSED [ 18%]
+review4/test_boundaries.py::test_noncontiguous_immutable[tensor-fmt0] PASSED [ 22%]
+review4/test_boundaries.py::test_noncontiguous_immutable[tensor-fmt1] PASSED [ 27%]
+review4/test_boundaries.py::test_noncontiguous_immutable[head-fmt0] PASSED [ 31%]
+review4/test_boundaries.py::test_noncontiguous_immutable[head-fmt1] PASSED [ 36%]
+review4/test_boundaries.py::test_nonfinite[nan] PASSED                   [ 40%]
+review4/test_boundaries.py::test_nonfinite[inf] PASSED                   [ 45%]
+review4/test_boundaries.py::test_nonfinite[-inf] PASSED                  [ 50%]
+review4/test_boundaries.py::test_shape[shape0] PASSED                    [ 54%]
+review4/test_boundaries.py::test_shape[shape1] PASSED                    [ 59%]
+review4/test_boundaries.py::test_shape[shape2] PASSED                    [ 63%]
+review4/test_boundaries.py::test_shape[shape3] PASSED                    [ 68%]
+review4/test_boundaries.py::test_invalid_scale[scale0] PASSED            [ 72%]
+review4/test_boundaries.py::test_invalid_scale[scale1] PASSED            [ 77%]
+review4/test_boundaries.py::test_invalid_scale[scale2] PASSED            [ 81%]
+review4/test_boundaries.py::test_invalid_scale[scale3] PASSED            [ 86%]
+review4/test_boundaries.py::test_subnormal_and_max PASSED                [ 90%]
+review4/test_boundaries.py::test_invalid_options PASSED                  [ 95%]
+review4/test_boundaries.py::test_changed_payload_is_read PASSED          [100%]
+
+============================== 22 passed in 5.25s ==============================

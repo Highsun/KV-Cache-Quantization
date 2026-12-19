@@ -1,0 +1,5 @@
+checks 449 passed 449
+failures []
+record ['01-local.json', '4096-layer-35-head', 'attention_rel_l2', 9.422718048095703, 167.73251342773438, 0.056177051518132605]
+01-local.json {'k_rel_l2': 0.02714732641228576, 'v_rel_l2': 0.027053802438628042, 'attention_rel_l2': 0.06763082533451391}
+01-local-e5m2.json {'k_rel_l2': 0.05436208108178201, 'v_rel_l2': 0.05377272219428777, 'attention_rel_l2': 0.17049677853484954}
