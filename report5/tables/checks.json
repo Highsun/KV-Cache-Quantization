@@ -1,0 +1,441 @@
+{
+  "smoke": {
+    "bf16": {
+      "wall_s": 0.034845851361751556
+    },
+    "tensor": {
+      "wall_s": 0.08934352919459343,
+      "k_rel_l2": 0.02463487081120891,
+      "v_rel_l2": 0.026345880086562818,
+      "attention_rel_l2": 0.033624974057149676
+    },
+    "head": {
+      "wall_s": 0.035813815891742706,
+      "k_rel_l2": 0.024187883211696633,
+      "v_rel_l2": 0.026336536048077765,
+      "attention_rel_l2": 0.03370969624149173
+    },
+    "elapsed_s": 6.669515
+  },
+  "lower_counts": {
+    "E4M3FN": {
+      "k_rel_l2": 6,
+      "v_rel_l2": 4,
+      "attention_rel_l2": 5
+    },
+    "E5M2": {
+      "k_rel_l2": 6,
+      "v_rel_l2": 5,
+      "attention_rel_l2": 3
+    },
+    "E4_lower_than_E5": {
+      "k_rel_l2": 18,
+      "v_rel_l2": 18,
+      "attention_rel_l2": 18
+    }
+  },
+  "elapsed_s": {
+    "E4M3FN": 15.843255,
+    "E5M2": 15.5106
+  },
+  "service": {
+    "capacity_tokens": {
+      "bf16": 29120,
+      "fp8": 58240
+    },
+    "capacity_ratio": 2.0,
+    "first_to_last": [
+      "fp8",
+      "bf16"
+    ],
+    "excluded": "results/service-run-fcb8z8h3/"
+  },
+  "review": {
+    "cpu_log_passed": 22,
+    "archived_checks": 449,
+    "matched_errors": 108,
+    "matched_tpot": 18,
+    "matched_sources": 3,
+    "toy": [
+      {
+        "format": "torch.float8_e4m3fn",
+        "grain": "tensor",
+        "scale": 0.1339285671710968,
+        "codes": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              -0.001953125
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              224.0,
+              -448.0
+            ],
+            [
+              224.0,
+              0.0
+            ]
+          ]
+        ],
+        "restored": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              -0.00026157923275604844
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              30.0,
+              -60.0
+            ],
+            [
+              30.0,
+              0.0
+            ]
+          ]
+        ],
+        "relative_l2_per_head": [
+          0,
+          0.6297089457511902,
+          0.0
+        ],
+        "underflow_nonzero": 2,
+        "nonzero_count": 6,
+        "explicit_clip": 0,
+        "single_tensor_bytes": 16
+      },
+      {
+        "format": "torch.float8_e4m3fn",
+        "grain": "head",
+        "scale": [
+          [
+            [
+              1.0
+            ]
+          ],
+          [
+            [
+              4.4642857233156974e-07
+            ]
+          ],
+          [
+            [
+              0.1339285671710968
+            ]
+          ]
+        ],
+        "codes": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              224.0,
+              -448.0
+            ],
+            [
+              224.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              224.0,
+              -448.0
+            ],
+            [
+              224.0,
+              0.0
+            ]
+          ]
+        ],
+        "restored": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              9.999999747378752e-05,
+              -0.00019999999494757503
+            ],
+            [
+              9.999999747378752e-05,
+              0.0
+            ]
+          ],
+          [
+            [
+              30.0,
+              -60.0
+            ],
+            [
+              30.0,
+              0.0
+            ]
+          ]
+        ],
+        "relative_l2_per_head": [
+          0,
+          0.0,
+          0.0
+        ],
+        "underflow_nonzero": 0,
+        "nonzero_count": 6,
+        "explicit_clip": 0,
+        "single_tensor_bytes": 24
+      },
+      {
+        "format": "torch.float8_e5m2",
+        "grain": "tensor",
+        "scale": 0.0010463169310241938,
+        "codes": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.09375,
+              -0.1875
+            ],
+            [
+              0.09375,
+              0.0
+            ]
+          ],
+          [
+            [
+              28672.0,
+              -57344.0
+            ],
+            [
+              28672.0,
+              0.0
+            ]
+          ]
+        ],
+        "restored": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              9.809221228351817e-05,
+              -0.00019618442456703633
+            ],
+            [
+              9.809221228351817e-05,
+              0.0
+            ]
+          ],
+          [
+            [
+              30.0,
+              -60.0
+            ],
+            [
+              30.0,
+              0.0
+            ]
+          ]
+        ],
+        "relative_l2_per_head": [
+          0,
+          0.019077850505709648,
+          0.0
+        ],
+        "underflow_nonzero": 0,
+        "nonzero_count": 6,
+        "explicit_clip": 0,
+        "single_tensor_bytes": 16
+      },
+      {
+        "format": "torch.float8_e5m2",
+        "grain": "head",
+        "scale": [
+          [
+            [
+              1.0
+            ]
+          ],
+          [
+            [
+              3.4877232213403886e-09
+            ]
+          ],
+          [
+            [
+              0.0010463169310241938
+            ]
+          ]
+        ],
+        "codes": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              28672.0,
+              -57344.0
+            ],
+            [
+              28672.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              28672.0,
+              -57344.0
+            ],
+            [
+              28672.0,
+              0.0
+            ]
+          ]
+        ],
+        "restored": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              9.999999747378752e-05,
+              -0.00019999999494757503
+            ],
+            [
+              9.999999747378752e-05,
+              0.0
+            ]
+          ],
+          [
+            [
+              30.0,
+              -60.0
+            ],
+            [
+              30.0,
+              0.0
+            ]
+          ]
+        ],
+        "relative_l2_per_head": [
+          0,
+          0.0,
+          0.0
+        ],
+        "underflow_nonzero": 0,
+        "nonzero_count": 6,
+        "explicit_clip": 0,
+        "single_tensor_bytes": 24
+      }
+    ]
+  },
+  "rows": {
+    "storage": 54,
+    "errors": 36,
+    "error_norms": 108,
+    "local_rounds": 486,
+    "stages": 162,
+    "read_ratios": 36,
+    "by_variant": 4,
+    "stages_by_length": 54,
+    "service_rounds": 18,
+    "service_summary": 6,
+    "service_changes": 3
+  },
+  "input_sha256": {
+    "results/member2_1215/01-local-e5m2.json": "2db1e7a9b2b41d136ac3452076bc41a9811da4e6ac59b7007f0f2cd5a40700df",
+    "results/member2_1215/01-local.json": "d355aad6d318a439d719d3a7c0f85ac2359053fdef4a952ed36a2725235d1281",
+    "results/member2_1215/01-smoke.json": "55d9edaf6e519e372fc4865880626803ea50059bb804d5a2e773cb19cdf62212",
+    "results/member2_1215/environment.txt": "a6dba5106e4d0c07d5989fc17ad424f227e65243f4527d95d3647cbf2cf11831",
+    "results/service-run-dv6hinpb/bf16.json": "0c387feea6aec858cac4b90e042e703f63df9631330b6622003009af6494560f",
+    "results/service-run-dv6hinpb/bf16.log": "9bd1b245518b29475c32e2c812b520b671d30683344eab50fbd3dbcc5d0ba0f6",
+    "results/service-run-dv6hinpb/bf16.sh": "d84495594859674d0025a3cf8b4da94b7cb46866d847dd58bc2edc95fe62f2ca",
+    "results/service-run-dv6hinpb/fp8.json": "357f100fbf74b2946a5249410dc9bf9260e3383fe7c86891c030a0af190ea341",
+    "results/service-run-dv6hinpb/fp8.log": "f84c2dbca64f91f1e0b07f66e213e86020c757d1eb64140f9ca2d7b433cb79dc",
+    "results/service-run-dv6hinpb/fp8.sh": "ebc09fd32e06eaaa255aab1e2db6d8ef14684d1914504617211d40bc8b182bf1",
+    "results/service-run-dv6hinpb/input.json": "d355aad6d318a439d719d3a7c0f85ac2359053fdef4a952ed36a2725235d1281",
+    "results/service-run-fcb8z8h3/fp8.log": "e06b2d7897991e1aefe477b93571c80bf69d5b17da21de41da4f2046b864849f",
+    "review4/audit.json": "b13f24fab15d014806d34157c0afd30cc16e38a6ef5b8a5d097e829ff402c4d2",
+    "review4/errors.csv": "90cbfa9179d3ed34e372dd8726fb1628f5c1372f244f6dd818db72f9d2a668e3",
+    "review4/service_rounds.csv": "7d9409b1d78c8d72ccdb64ff3c77a2db9d38ca1b7b7731610734b73b1cbb8252",
+    "review4/tests.log": "ceaf915588b1f940e34ba43a8ee521e40da22ddf3684923c13bcc615e64d4922",
+    "review4/three_heads.json": "65a134b08d3ced3699ff4ecbc1bc4ea8f5a9168dc4f9b4af2b372cf1e23259a7",
+    "src/inference_labs/cli.py": "d9dd10551383a54e4b24ce01cef060d5de24d17cc0e8716c2fd503b72ba6fadb",
+    "src/inference_labs/kv_cases.py": "164cc57842ea93eeaff03bd2fd2a2ed99a38866f2dcbf1d493106c50093870eb",
+    "src/inference_labs/lab01_quant.py": "2f8e927378f5a7d236706cc5f9ea47afbc50bafbe626286f2113f5f967263cb7"
+  }
+}
