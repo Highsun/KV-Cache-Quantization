@@ -10,22 +10,6 @@ from tempfile import NamedTemporaryFile
 _current = ContextVar('inference_result', default=None)
 
 
-def strict_int(value, field):
-    """Only Python integers or zero-dimensional non-boolean integer tensors are IDs/counts."""
-    if type(value) is int:
-        return value
-    import torch
-
-    if isinstance(value, torch.Tensor) and value.ndim == 0 and not value.is_quantized:
-        try:
-            torch.iinfo(value.dtype)
-        except TypeError:
-            pass
-        else:
-            return int(value.item())
-    raise ValueError(f'{field}: expected an integer or a scalar integer tensor, got {type(value).__name__}')
-
-
 class ResultFile:
     def __init__(self, path, out):
         self.path = Path(path)

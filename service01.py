@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from inference_labs.cli import TARGET_REV, read_requests
 from inference_labs.kv_cases import seeded_ids
 
-FORMATS = {"fp8": "fp8_e4m3", "bf16": "auto"}
+FORMATS = {"bf16": "auto", "fp8": "fp8_e4m3"}
 LENGTHS = (512, 2048, 4096)
 URL = "http://127.0.0.1:8000"
 
@@ -108,7 +108,11 @@ def measure(args, folder, label, source):
                 os.killpg(proc.pid, signal.SIGINT)
                 proc.wait(timeout=120)
     lines = log.read_text(errors="replace").splitlines()
-    evidence = [line for line in lines if re.search(r"KV cache size|attention backend|scale|fp8", line, re.I)]
+    evidence_pattern = re.compile(
+        r"GPU KV cache size|AttentionBackendEnum|VLLM_USE_FLASHINFER_SAMPLER|kv_cache_dtype|[kv]_scale",
+        re.I,
+    )
+    evidence = [line for line in lines if evidence_pattern.search(line)]
     (folder / f"{label}-evidence.txt").write_text("\n".join(evidence), encoding="utf-8")
 
 
@@ -143,7 +147,9 @@ def main():
     p.add_argument("--folder", type=Path)
     p.add_argument("--model", type=Path, default=Path("/root/autodl-tmp/models/qwen3-4b"))
     p.add_argument("--vllm", default="/root/autodl-tmp/kv01-vllm/bin/vllm")
+    p.add_argument("--fp8-first", action="store_true", help="按归档实验的顺序先运行 FP8")
     args = p.parse_args()
+    order = ("fp8", "bf16") if args.fp8_first else ("bf16", "fp8")
     if args.mode == "summary":
         if not args.folder:
             p.error("summary 需要 --folder")
@@ -151,7 +157,7 @@ def main():
         return
     if args.mode == "plan":
         print("默认请求长度", [len(r["prompt"]) for r in requests()])
-        for label in FORMATS:
+        for label in order:
             print(shlex.join(server(args, label)))
         if args.input.exists():
             validate_local(args.input)
@@ -178,18 +184,19 @@ def main():
         print("input SHA256", hashlib.sha256(raw).hexdigest(), "revision (expected)", TARGET_REV,
               sys.version, sys.executable, time.ctime(), os.getcwd(), file=env, flush=True)
         print("VLLM_USE_FLASHINFER_SAMPLER=0", file=env, flush=True)
+        print("KV order:", *order, file=env, flush=True)
         sp.run(["nvidia-smi"], stdout=env, check=True)
         version = sp.check_output([args.vllm, "--version"], text=True, stderr=sp.STDOUT)
         print(version, file=env)
         check("0.32.0" in version.split(), "需使用 vLLM 0.32.0")
         sp.run([str(Path(args.vllm).with_name("python")), "-m", "pip", "list"], stdout=env, check=True)
-    for label in FORMATS:
+    for label in order:
         measure(args, folder, label, source)
     if args.mode == "run":
         report = summary(folder)
         (folder / "summary.md").write_text(report + "\n", encoding="utf-8")
         print(report)
-    print("请复核日志、备份结果并释放实例", folder)
+    print("请复核日志并备份结果。确认无人使用后可普通关机，保留实例。", folder)
 
 
 if __name__ == "__main__":

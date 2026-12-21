@@ -1,16 +1,17 @@
 # FP8 量化实现说明文档
 
-实验 01 · KV Cache 量化　|　1 号实验组交接　|　2026 年 12 月 13 日
+实验 01 · KV Cache 量化 · 1 号实现与复现说明
 
-**可交接版本为 [`f41013d`](https://github.com/Highsun/KV-Cache-Quantization/commit/f41013db6619dd7e5698cf2eb19aac9d8fc2b291)。** 本组已实现 FP8 量化与反量化，CPU 公开测试 4 项全部通过。RTX 4090 D 上，两个 FP8 格式与两种缩放粒度的 4 个组合均通过第 0 层、64 Token 的正确性检查。正式矩阵和 vLLM 服务对照待测。
+本组已完成 [FP8 实现](../src/inference_labs/lab01_quant.py)、两种格式的正式测量、vLLM 服务对照和独立复核。算法首次提交见 [`f41013d`](https://github.com/Highsun/KV-Cache-Quantization/commit/f41013db6619dd7e5698cf2eb19aac9d8fc2b291)。展示版保留实验 01 的量化函数、接口和计时方法。
 
-| 接手人 | 先看哪里 | 下一步交给谁 |
-|---|---|---|
-| 2 号 · GPU 测量 | [运行环境与正式矩阵](#gpu-run) | 将正式 JSON、命令和环境记录交给 3、4、5 号。 |
-| 3 号 · vLLM 对照 | [复用同一批请求](#service) | 将两组服务 JSON、启动配置和日志交给 4、5 号。 |
-| 4 号 · 独立复核 | [手算与边界](#checks)、[原始数据复算](#evidence) | 将测试预期、实测结果和独立复算记录交给 5 号，向 1 号反馈实现问题。 |
-| 5 号 · 报告与作图 | [实现说明](#implementation)、[统计口径](#analysis) | 用正式数据制作存储与阶段耗时表、误差图，并给 6 号提供可复算的发现。 |
-| 6 号 · 展示 | [三 Head 算例](#checks) | 用小值舍入的例子讲解 Scale，再从正式 JSON 现场复算一项 GPU 结果。 |
+| 分工 | 本文入口 | 项目材料 |
+| --- | --- | --- |
+| 1 号 · 量化 | [实现说明](#implementation) | [函数契约](../topics/01-kv-quantization.md) |
+| 2 号 · GPU 测量 | [正式矩阵](#gpu-run) | [环境与原始 JSON](../results/member2_1215/) |
+| 3 号 · vLLM | [请求与配置](#service) | [启动日志与服务数据](../results/service-run-dv6hinpb/) |
+| 4 号 · 独立复核 | [手算与边界](#checks) | [复算记录](../review4/recalculation.md) |
+| 5 号 · 报告 | [统计口径](#analysis) | [实验报告](../report5/Report.pdf) |
+| 6 号 · 展示 | [三 Head 算例](#checks) | [现场复算脚本](../report5/analysis/demo.py) |
 
 <a id="implementation"></a>
 
@@ -40,125 +41,36 @@
 
 ## 2. 已完成的验证与原始数据
 
-**CPU 公开测试**在 macOS 的 `ai` 环境完成，使用 Python 3.12.14、PyTorch 2.14.0 和临时安装的 pytest 9.2.0，输出为 `4 passed in 3.65s`。覆盖两种格式的真实 FP8 存储、两种粒度、零头还原、无穷值拒绝和全 10 输入的恢复误差。
+**CPU 测试**覆盖 4 项公开契约和 18 项自选边界。[测试日志](../review4/tests.log)记录 22 项通过，[三头算例](../review4/three_heads.json)列出各元素的码值、恢复值和误差。
 
-**GPU 短试跑**使用 NVIDIA GeForce RTX 4090 D、驱动 595.71.05、CUDA 12.8、Python 3.12.3、PyTorch 2.8.0+cu128 和 Transformers 4.57.3。模型权重为 BF16，注意力后端为 SDPA。两个格式使用相同的输入 ID，种子 42，长度 64，第 0 层，末尾 4 个 Query，每阶段测量 1 轮。Q 形状为 `[32, 4, 128]`，K、V 均为 `[8, 64, 128]`。
-
-| 格式 | 粒度 | K 相对 L2 | V 相对 L2 | Attention 相对 L2 | 单层 K+V 存储 | 验收 |
-|---|---|---:|---:|---:|---:|---|
-| BF16 | 参考 | — | — | — | 262,144 B | 基线 |
-| E4M3FN | tensor | 2.4635% | 2.6346% | 3.3625% | 131,080 B | 通过 |
-| E4M3FN | head | 2.4188% | 2.6337% | 3.3710% | 131,136 B | 通过 |
-| E5M2 | tensor | 4.9600% | 5.2732% | 6.4952% | 131,080 B | 通过 |
-| E5M2 | head | 4.8551% | 5.2249% | 6.9117% | 131,136 B | 通过 |
-
-在这次输入上，逐 Head 使两种格式的 K、V 误差都略有下降，Attention 误差却略有上升。正式实验要在各层和长度上分别检查这个现象。短试跑仅用于正确性验收，性能结论使用正式矩阵。
-
-### 从哪里读取结果
-
-两份原始文件名为 `01-smoke-float8_e4m3fn.json` 和 `01-smoke-float8_e5m2.json`。交接时它们存放在以下位置，GitHub 的代码快照中未收录这两份数据。
-
-- 原 AutoDL 实例的目录为 `/root/autodl-tmp/KV-Cache-Quantization/results/`。
-- 1 号本机备份位于与 `inference-student/` 同级的 `results/01-smoke-f41013d/`。使用新机器的同学可向 1 号索取原始文件，或按下节命令生成自己的复跑记录。
-
-**复算示例。** 打开 E4M3FN 文件，在 `cases` 中按 `id` 找到 `64-layer-0-tensor`，读取 `error_norms.k_rel_l2`。按 `diff_norm / max(reference_norm, 1e-12)` 计算，得到 `98.65753936767578 / 4004.792236328125 ≈ 0.02463487`，即表中的 **2.4635%**。4 号可在正式文件中另选一个条件，记录文件名、条件 ID、原始分子分母和复算结果。
-
-存储也能直接复算。K 和 V 共 `2 × 8 × 64 × 128 = 131,072` 个元素。BF16 每个元素 2 B，FP8 每个元素 1 B。逐张量额外存 8 B，逐 Head 额外存 64 B，对应空间节省率分别为 **49.9969%** 和 **49.9756%**。
+**GPU 试跑**以 2 号的 [01-smoke.json](../results/member2_1215/01-smoke.json) 为依据。RTX 4090 D 上使用 64 Token、第 0 层、末 4 个 Query，逐张量与逐头的 Attention 相对 L2 分别为 3.3625% 和 3.3710%。该记录只用于检查正确性。
 
 <a id="gpu-run"></a>
 
-## 3. 2 号如何接手 GPU 测量
+## 3. 本地正式矩阵
 
-### 准备环境
+在 [E4M3FN](../results/member2_1215/01-local.json) 和 [E5M2](../results/member2_1215/01-local-e5m2.json) 中，每份文件含 512、2048、4096 Token × 层 0、18、35 × BF16、逐张量、逐头共 27 个条件。每阶段正式计时 3 轮。两份文件共 36 个 FP8 条件，三项相对 L2 均在课程上限内。
 
-复用原 AutoDL 实例时，在同一个 Bash 终端执行下列命令。服务器上的代码由提交 `f41013d` 导出，目录中只有工程文件。需要使用后续 Git 提交时，请在另一个目录克隆仓库，保留原试跑文件。
+| 格式 | 最大 K 误差 | 最大 V 误差 | 最大 Attention 误差 | K/V 上限 | Attention 上限 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| E4M3FN | 2.715% | 2.705% | 6.763% | 10% | 50% |
+| E5M2 | 5.436% | 5.377% | 17.050% | 20% | 50% |
 
-```bash
-cd /root/autodl-tmp/KV-Cache-Quantization
-source /root/autodl-tmp/kv01-env/bin/activate
-export PYTHONPATH="$PWD/src"
-MODEL=/root/autodl-tmp/models/qwen3-4b
-REV=1cfa9a7208912126459214e8b04321603b3df60c
-```
-
-换用新机器时，先进入带 CUDA 版 PyTorch 的 Python 3.11 或更高版本环境，按 [AutoDL 配置参考](../autodl-setup.md) 准备模型。下面的命令用于新工作目录，已有相同快照时将 `MODEL` 指向现有路径即可。
-
-```bash
-git clone https://github.com/Highsun/KV-Cache-Quantization.git
-cd KV-Cache-Quantization
-git rev-parse HEAD
-python -m pip install -e ".[dev,models]"
-MODEL=/root/autodl-tmp/models/qwen3-4b
-REV=1cfa9a7208912126459214e8b04321603b3df60c
-hf download Qwen/Qwen3-4B --revision "$REV" --local-dir "$MODEL"
-```
-
-`--model` 指定实际加载目录，`--model-revision` 用于记录版本。正式测量前核对两者，并保存实际代码提交号。下列每组命令都从工程根目录执行，`--output` 需要全新路径。重跑时更换文件名，并保留失败样本。
-
-### 复跑短例
-
-换机器、换环境或修改量化实现后，先按原参数复核两个格式。
-
-```bash
-for fmt in float8_e4m3fn float8_e5m2
-do
-  python -m inference_labs 01 --model "$MODEL" --model-revision "$REV" \
-    --smoke --repeats 1 --layers 0 --seed 42 --queries 4 --fp8 "$fmt" \
-    --output "results/01-recheck-$fmt.json"
-done
-```
-
-核对 `schema_version=2`、`status=completed`、`config.fp8` 和实际 GPU。每个长度与层号应有 `bf16`、`tensor`、`head` 三条记录。后两条均须满足 `correct=true`，下表为 `fp8_rel_l2_limits` 记录的原始小数上限。
-
-| 格式 | `k_rel_l2` | `v_rel_l2` | `attention_rel_l2` |
-|---|---:|---:|---:|
-| E4M3FN | 0.10 | 0.10 | 0.50 |
-| E5M2 | 0.20 | 0.20 | 0.50 |
-
-### 正式测量
-
-先完成默认 E4M3FN 矩阵，再用相同种子和配置核验 E5M2。每次命令只选择一种 FP8 格式，驱动自动运行 BF16 与两种 Scale 粒度。每份完整结果应有 **3 种长度 × 3 层 × 3 条路径 = 27 个条件**，每个通过校验的阶段至少 3 轮。
-
-```bash
-python -m inference_labs 01 --model "$MODEL" --model-revision "$REV" \
-  --layers 0 18 35 --queries 4 --seed 42 --repeats 3 \
-  --fp8 float8_e4m3fn --output results/01-local.json
-
-python -m inference_labs 01 --model "$MODEL" --model-revision "$REV" \
-  --layers 0 18 35 --queries 4 --seed 42 --repeats 3 \
-  --fp8 float8_e5m2 --output results/01-local-e5m2.json
-```
-
-正式长度由驱动设为 512、2048、4096 Token。核对 `requests` 中的输入 ID、各条件的 `length`、`layer` 和实际形状。超限条件会保留误差并跳过计时。若遇到 `correct=false`、误差为 `null` 或执行异常，请把**原始 JSON、运行命令、代码版本、条件 ID 和报错**发给 1 号，修复后按原条件复测。
+各列独立取最大值。复算时按条件 ID 读取 `error_norms`，用 `diff_norm / max(reference_norm, 1e-12)` 得到相对 L2。例如 E4M3FN 的 `4096-layer-35-head` 条件下，Attention 误差为 9.422718 ÷ 167.732513 ≈ 5.617705%。另见[环境与测量命令](../workflow.md)。
 
 <a id="service"></a>
 
-## 4. 3 号如何复用同一批请求
+## 4. 服务对照如何复用同一批请求
 
-向 2 号取得正式的 `results/01-local.json`，核对 `config.smoke=false` 以及三种输入长度。服务采集器读取其中的 `requests`。vLLM 使用自己的量化缓存后端，本组的两个 Python 函数用于第 3 节的本地算子实验。
+[服务输入](../results/service-run-dv6hinpb/input.json)来自 2 号 E4M3FN 正式文件。采集器读取 `requests`，在同一长度下逐项核对 `prompt_token_ids`。两组独立启动 vLLM，固定 4 GiB 缓存池、块长 16、最大长度 4608，关闭前缀缓存。两组均采用 TRITON_ATTN，服务端使用 vLLM 自己的量化路径。
 
-1. 本地 GPU 测量结束后，终端 A 使用独立的 vLLM 0.32.0 环境，按 [课程启动配置](../README.md#vllm-参考对照) 启动服务。将模型路径替换为实际快照路径，固定 4 GiB 缓存池、块大小 16、最大长度 4608，关闭前缀缓存。先使用 `--kv-cache-dtype auto`。
-2. 终端 B 进入第 3 节的工程和 PyTorch 环境，待服务就绪后执行 BF16 采集。
-
-```bash
-python -m inference_labs serve --inputs results/01-local.json \
-  --tokens 64 --repeats 3 --apc off --label bf16 --output results/01-vllm-bf16.json
-```
-
-3. 终端 A 停止第一组服务，将 `--kv-cache-dtype` 改成后端支持的 FP8 格式（如 `fp8_e4m3`），重启并确认就绪。终端 B 使用同一份输入采集第二组。
-
-```bash
-python -m inference_labs serve --inputs results/01-local.json \
-  --tokens 64 --repeats 3 --apc off --label fp8 --output results/01-vllm-fp8.json
-```
-
-保存两组启动命令、日志、GPU KV Token 容量、实际注意力后端和 Scale 来源。若后端同时改变，报告要说明它对延迟归因的影响。两组均核对 `cases[].samples[].request.prompt_token_ids`，再比较首 Token 延迟 `ttft_ms` 和首批输出后的每 Token 延迟 `tpot_ms`。
+归档运行顺序为 FP8 → BF16，新测量默认按题页使用 BF16 → FP8。查看[服务对照说明](3号-vLLM对照.md)核对环境、时延和 Scale 来源。首次默认后端编译失败的一组单独保留，不参与配对。
 
 <a id="checks"></a>
 
 ## 5. 4 号如何独立检查，6 号如何演示
 
-在安装了 PyTorch 和 pytest 的环境中，从工程根目录显式选择 [实验 01 公开测试](../tests/student/test_lab01.py)。默认 pytest 配置会排除学生测试，检查结果时确认选中了 4 个用例。
+在安装了 PyTorch 和 pytest 的环境中，从工程根目录显式选择 [实验 01 公开测试](../tests/student/test_lab01.py)。下列命令单独选取 4 项公开测试。直接运行 `python -m pytest` 还会收集自选边界测试与结果文件测试。
 
 ```bash
 PYTHONPATH=src python -m pytest -m student -q -rs tests/student/test_lab01.py
@@ -173,7 +85,7 @@ PYTHONPATH=src python -m pytest -m student -q -rs tests/student/test_lab01.py
 
 E4M3FN 的最小正非零值为 `2⁻⁹`。逐张量时，这个数缩放后小于 `2⁻¹⁰`，按最近值舍入为零。逐 Head 时，小幅值的头有了独立倍率。全零头在两种粒度下都应精确还原。这个小张量有 12 个码值，逐张量总计 16 B，逐 Head 总计 24 B，适合说明 Scale 在小样本中的占比。[FP8 格式与舍入规则](https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1#page=13)
 
-自选边界建议检查空张量、NaN、错误格式或粒度、非正 Scale、错误广播和重复读取。特意令 `Hkv = D`，传入形状为 `[Hkv]` 的 Scale，预期抛出 `ValueError`。再检查反量化前后原载荷逐元素一致。观察下溢时，统计原来非零而码值为零的元素占原非零元素的比例。观察裁剪时，统计裁剪前 `abs(x / scale) > M` 的元素占全部元素的比例。
+[边界测试](../review4/test_boundaries.py)检查空张量、NaN、错误格式或粒度、非正 Scale、错误广播和重复读取。补充检查时还可令 `Hkv = D`，传入形状为 `[Hkv]` 的 Scale，预期抛出 `ValueError`。再检查反量化前后原载荷逐元素一致。观察下溢时，统计原来非零而码值为零的元素占原非零元素的比例。观察裁剪时，统计裁剪前 `abs(x / scale) > M` 的元素占全部元素的比例。
 
 <a id="analysis"></a>
 

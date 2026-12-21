@@ -1,6 +1,8 @@
 # 实验 01 · FP8 KV Cache 量化 ｜ 5 号报告组
 
-本目录可直接放在 [Highsun/KV-Cache-Quantization](https://github.com/Highsun/KV-Cache-Quantization/tree/edd592a5565d1bd99045e8daf7009350f9c22c08) 根目录，与 `results/`、`review4/`、`src/` 并列。分析依据为提交 `edd592a5565d1bd99045e8daf7009350f9c22c08`。仅新增 `report5/`。原文件和测试断言保持不变。
+[项目首页](../README.md) · [实验报告](Report.pdf) · [分析依据与测量源码快照](https://github.com/Highsun/KV-Cache-Quantization/tree/edd592a5565d1bd99045e8daf7009350f9c22c08)
+
+本目录保留测量时的报告、提案、统计表和图。原始日志中的终端进度条包含回车符，报告行号按 Python 文本分行计数。在 GitHub 上可搜索 `GPU KV cache size:` 定位容量，搜索 `CUDA compiler and CUDA toolkit headers are incompatible` 定位失败原因。
 
 ## 交付物
 
@@ -12,17 +14,19 @@
 
 ## 复算
 
-使用 Python 3.11 或更高版本。在项目根目录执行以下两条命令，无需模型、GPU、PyTorch 或网络。
+使用 Python 3.11 或更高版本。现场复算用 `demo.py`，只需要当前目录树中的实验数据。完整分析默认使用包含 `edd592a` 的 Git 克隆，无需模型、GPU 或 PyTorch。以下命令从仓库根目录执行，输出与归档表格分开。
 
 ```bash
-python report5/analysis/analyze.py
 python report5/analysis/demo.py
+python report5/analysis/analyze.py --out report5/recheck-tables
 ```
 
-也可让脚本直接读取 [固定提交的 GitHub ZIP](https://github.com/Highsun/KV-Cache-Quantization/archive/edd592a5565d1bd99045e8daf7009350f9c22c08.zip)。将下载的仓库快照命名为 `source.zip`，放在 `report5/` 的同级目录，从该目录运行。
+展示版精简了 `cli.py` 与 `kv_cases.py`。分析脚本先核对输入中的源码。如果这两个驱动已变化，脚本通过 Git 只读提取 `edd592a` 中的对应文件，并对照归档环境记录。量化实现仍直接核对输入文件。新生成的 `checks.json` 用 `review.source_origins` 记录核对来源，`input_sha256` 记录实际读取的输入文件。
+
+若使用浅克隆或只下载了展示版 ZIP，完整分析请直接读取 [固定提交的 GitHub ZIP](https://github.com/Highsun/KV-Cache-Quantization/archive/edd592a5565d1bd99045e8daf7009350f9c22c08.zip)。将下载的仓库快照命名为 `source.zip`，放在 `report5/` 的同级目录，从该目录运行。
 
 ```bash
-python report5/analysis/analyze.py --source source.zip
+python report5/analysis/analyze.py --source source.zip --out report5/recheck-tables
 python report5/analysis/demo.py --source source.zip
 ```
 
@@ -49,8 +53,8 @@ python report5/analysis/report.py
 | 本地正式数据 | `results/member2_1215/01-local.json`、`01-local-e5m2.json` | 各用同一文件的 BF16 基线。校验 seed、输入、形状、限值和每阶段三个不同轮号 |
 | 试跑 | `results/member2_1215/01-smoke.json` | 只说明正确性及排期，未进入正式统计 |
 | 服务配对 | `results/service-run-dv6hinpb/` | 对照两份 .sh、.log 和 .json，逐字节核对 input.json，逐轮核对 prompt ID、APC 和实际计算 Token |
-| 失败记录 | `results/service-run-fcb8z8h3/fp8.log` 第 153 行 | 预填充编译失败，未配对的 BF16 结果也排除 |
-| 独立复核 | `review4/` | 读取 CPU 测试、三头算例、449 项历史审计结果，使用 errors.csv 和 service_rounds.csv 交叉检查独立计算结果 |
+| 失败记录 | `results/service-run-fcb8z8h3/fp8.log` 中搜索 `CUDA compiler` | 预填充编译失败，未配对的 BF16 结果也排除 |
+| 独立复核 | `review4/` | 读取 CPU 测试、三头算例、449 条历史核对记录（443 个不同检查项），使用 errors.csv 和 service_rounds.csv 交叉检查独立计算结果 |
 | 本组实现及教师驱动 | `src/inference_labs/` | 核对 lab01_quant.py、kv_cases.py、cli.py 的 SHA-256 与 2 号环境记录 |
 
 分析脚本针对本次归档执行完整性检查。若正式文件有缺项、轮号异常、未通过门槛、输入不匹配或哈希异常，脚本报错并停止写入新表。应核实原始数据与版本，不要沿用此前统计。检出目录的 Windows 换行允许转回 LF 后核验，磁盘文件保持原样。归档中五个 JSON 的摘要见 `review4/audit.json`。本目录不重复打包模型、原始 JSON 或服务日志。
@@ -76,6 +80,6 @@ FP8 的 `decode_then_attention` 对照 BF16 的 `attention`。仅读取阶段的
 
 ## 参考与复跑
 
-- 课程规范见 [实验 01](../topics/01-kv-quantization.md) 和 [通用手册](../workflow.md)。工程原始测量环境及指令见 [2 号说明](../results/member2_1215/README.md)、[3 号说明](../docs/3号-vLLM对照.md) 与 [4 号复现说明](../review4/复现说明.md)。这些相对链接在并入仓库后生效。
+- 课程规范见 [实验 01](../topics/01-kv-quantization.md) 和 [复现手册](../workflow.md)。工程原始测量环境及指令见 [2 号说明](../results/member2_1215/README.md)、[3 号说明](../docs/3号-vLLM对照.md) 与 [4 号复现说明](../review4/复现说明.md)。
 - [vLLM 0.32.0 的量化 KV Cache 文档](https://docs.vllm.ai/en/v0.32.0/features/quantization/quantized_kvcache/) 与 [Triton 读取路径](https://github.com/vllm-project/vllm/blob/v0.32.0/vllm/v1/attention/ops/triton_unified_attention.py#L1118-L1123) 说明了默认缩放及后端行为。
 - 5 号完成离线统计与交叉核对，未重新租用或运行 GPU。模型权重未独立验哈希。若重新测量，请为两组服务及本地实验使用新的结果路径，保留本次归档。

@@ -1,22 +1,17 @@
 # AutoDL 环境配置参考
 
-这次在 **NVIDIA GeForce RTX 4090 D** 上跑通了 Qwen3-4B 的 GPU 前向和工具自检。下面按当时的目录举例：工程在 `~/stu`，权重在 `/root/autodl-tmp/models/qwen3-4b`。已有可用环境或模型时，直接复用，换成自己的路径即可。
+本组使用 NVIDIA GeForce RTX 4090 D。下文以项目在数据盘、模型在 `/root/autodl-tmp/models/qwen3-4b` 为例。快照和 Python 环境已就绪时可直接复用。
 
 ## 1. 安装实验工程
 
 新建实例时，镜像可参考 **Python 3.12、PyTorch 2.8.0、CUDA 12.8**。项目需要 Python 3.11 或更高版本；如果镜像已带 CUDA 版 PyTorch，不必重装。
 
-用 JupyterLab 把 `inference-student.zip` 上传到主目录，打开 **Terminal**。首次使用时解压；如果已解压到 `~/stu`，直接进入该目录。
+在服务器终端进入项目根目录。首次部署可以用以下命令获取代码。已有项目时请进入现有目录，直接执行安装命令。
 
 ```bash
-unzip ~/inference-student.zip -d ~/stu
-```
-
-```bash
-cd ~/stu
-```
-
-```bash
+cd /root/autodl-tmp
+git clone https://github.com/Highsun/KV-Cache-Quantization.git
+cd KV-Cache-Quantization
 python -m pip install -e ".[dev,models]"
 ```
 
@@ -48,17 +43,4 @@ HF_ENDPOINT=https://huggingface.co HF_HUB_DISABLE_XET=1 hf download Qwen/Qwen3-4
 python -c "import torch; from inference_labs.inference_lab_tools import load_qwen,qwen_forward; m=load_qwen('/root/autodl-tmp/models/qwen3-4b'); y=qwen_forward(m,[1,2,3],logits_to_keep=1).logits; print(torch.cuda.get_device_name(), y.device, 'finite:', torch.isfinite(y).all().item())"
 ```
 
-再运行工具自检：
-
-```bash
-python -m pytest -q
-```
-
-本次实测输出如下。显卡名称和耗时随机器变化；`finite: True` 表示本次前向输出为有限值，`23 deselected` 表示默认未运行各题的专项测试。
-
-```text
-NVIDIA GeForce RTX 4090 D cuda:0 finite: True
-8 passed, 23 deselected in 1.24s
-```
-
-到这里，环境就配好了。接下来按 [README 的选题表](README.md)进入本题，运行题页给出的公开测试和 GPU 短例。使用上面的数据盘路径时，给本地实验命令加 `--model /root/autodl-tmp/models/qwen3-4b`。只有 04、06 还需要草稿模型 Qwen3-0.6B，下载命令见 [README 的安装说明](README.md#安装与联调)。
+输出应显示实际 GPU、CUDA 设备以及 `finite: True`。随后按[实验流程](workflow.md)完成 CPU 测试、真实张量试跑和正式测量。服务端使用独立的 vLLM 环境，见[服务复跑说明](docs/3号-vLLM对照.md)。每次重新测量都要保存环境、命令、输入及输出路径。

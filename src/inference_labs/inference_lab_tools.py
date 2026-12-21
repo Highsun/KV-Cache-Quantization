@@ -251,24 +251,6 @@ def qwen_forward(model, token_ids, cache=None, *, logits_to_keep=0):
         )
 
 
-def qwen_greedy(model, prompt, output_tokens):
-    """逐 Token 的同层贪心参考，也可用于从 0.6B 生成一轮候选。"""
-    if not len(prompt) or output_tokens < 0:
-        raise ValueError("输入必须非空，输出上限不得为负")
-    if not output_tokens:
-        return []
-    cache = qwen_forward(model, prompt[:-1], logits_to_keep=1).past_key_values if len(prompt) > 1 else None
-    pending = prompt[-1:]
-    generated = []
-    for _ in range(output_tokens):
-        step = qwen_forward(model, pending, cache, logits_to_keep=1)
-        token = step.logits[0, -1].argmax().item()
-        generated.append(token)
-        pending = [token]
-        cache = step.past_key_values
-    return generated
-
-
 def capture_qwen_qkv(model, token_ids, layer_idx):
     """从一次 Qwen 前向取出指定层 RoPE 之后的 Q/K/V，保持参考注意力路径。"""
     from transformers import AttentionInterface, AttentionMaskInterface

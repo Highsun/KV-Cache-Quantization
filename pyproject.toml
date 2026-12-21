@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "qwen-inference-labs"
 version = "1.0.0"
-description = "基于 Qwen3-4B 的大语言模型推理优化实验"
+description = "Qwen3-4B 的 FP8 KV Cache 量化与 vLLM 服务对照"
 requires-python = ">=3.11"
 
 [project.optional-dependencies]
@@ -16,6 +16,6 @@ models = ["transformers==4.57.3", "prometheus-client>=0.20"]
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-m 'not student'"
-markers = ["student: public contract tests for student TODOs"]
+testpaths = ["tests", "review4"]
+pythonpath = ["src"]
+markers = ["student: FP8 quantization contract and boundary tests"]

@@ -9,6 +9,7 @@ import math
 import random
 import re
 import shlex
+import subprocess
 import zipfile
 from datetime import datetime
 from pathlib import Path
@@ -273,6 +274,36 @@ def service(src, prompts, tables):
                 first_to_last=sorted(starts,key=starts.get), excluded=FAILED)
 
 
+def measurement_sources(src):
+    """Compare the recorded sources with the measurement snapshot, never rewrite it."""
+    paths = {"src/inference_labs/" + name for name in
+             ("lab01_quant.py", "cli.py", "kv_cases.py")}
+    entries = re.findall(r"([a-f0-9]{64})  (src/inference_labs/\w+\.py)",
+                         src.text(LOCAL + "environment.txt"))
+    check(len(entries) == len(paths) and {f for _, f in entries} == paths,
+          "测量源码清单")
+    origins = {}
+    for digest, name in entries:
+        if src.match(name, digest):
+            origins[name] = "input"
+            continue
+        # Only the two shared drivers were trimmed for the single-topic edition.
+        check(name != "src/inference_labs/lab01_quant.py", "量化实现与测量记录不一致")
+        message = f"{name} 已变化。请用 --source 指定原始 {COMMIT[:7]} 快照 ZIP，详见 report5/README.md"
+        check(not src.archive and (src.path / ".git").exists(), message)
+        try:
+            original = subprocess.check_output(
+                ["git", "cat-file", "blob", f"{COMMIT}:{name}"], cwd=src.path,
+                stderr=subprocess.PIPE,
+            )
+        except (OSError, subprocess.CalledProcessError) as exc:
+            raise ValueError(message) from exc
+        check(hashlib.sha256(original).hexdigest() == digest, name + " / 历史测量源码")
+        origins[name] = COMMIT
+        print(f"{name} 使用历史版本 {COMMIT[:7]} 核对，当前工作区文件与测量版本有差异。")
+    return origins
+
+
 def audit(src, tables):
     ref = src.obj("review4/audit.json")
     for f, digest in ref["hashes"].items():
@@ -280,8 +311,7 @@ def audit(src, tables):
                     SERVICE+"bf16.json", SERVICE+"fp8.json") and src.match(f, digest), f+" / 哈希")
     check(len(ref["hashes"])==5 and len(ref["checks"])==449 and
           all(v["passed"] is True for v in ref["checks"]), "review4 审计记录")
-    hashes = re.findall(r"([a-f0-9]{64})  (src/inference_labs/\w+\.py)",src.text(LOCAL+"environment.txt"))
-    check(len(hashes)==3 and all(src.match(f,h) for h,f in hashes), "2 号执行源码与仓库快照")
+    origins = measurement_sources(src)
     check("22 passed" in src.text("review4/tests.log"), "CPU 测试日志")
     def read_csv(f):
         return list(csv.DictReader(src.text("review4/"+f).splitlines()))
@@ -294,7 +324,8 @@ def audit(src, tables):
     for r in tables["service_rounds"]:
         check(close(r["tpot_ms"],s[r["label"],r["case_id"],r["repeat"]]), "4 号服务复算")
     return dict(cpu_log_passed=22, archived_checks=len(ref["checks"]),
-                matched_errors=len(e), matched_tpot=len(s), matched_sources=len(hashes),
+                matched_errors=len(e), matched_tpot=len(s), matched_sources=len(origins),
+                source_origins=origins,
                 toy=src.obj("review4/three_heads.json"))
 
 

@@ -8,8 +8,10 @@
 
 | KV 类型 | GPU KV 容量（Token） | 每请求 4608 Token 时的容量倍率 | 日志位置 |
 |---|---:|---:|---|
-| BF16（auto） | 29,120 | 6.32× | [BF16 第 45 行](../results/service-run-dv6hinpb/bf16.log#L45) |
-| FP8 E4M3 | 58,240 | 12.64× | [FP8 第 46 行](../results/service-run-dv6hinpb/fp8.log#L46) |
+| BF16（auto） | 29,120 | 6.32× | [BF16 容量](../results/service-run-dv6hinpb/bf16.log#L40) |
+| FP8 E4M3 | 58,240 | 12.64× | [FP8 容量](../results/service-run-dv6hinpb/fp8.log#L41) |
+
+日志中的进度条包含回车符，查看器的行号可能不同。搜索 `GPU KV cache size:` 即可定位容量，搜索 `CUDA compiler and CUDA toolkit headers are incompatible` 即可定位失败原因。
 
 容量比为 58,240 / 29,120 = 2。以 16 Token 为一块，分别可放 1,820 和 3,640 块。上表倍率取容量除以 4,608，表示缓存预算可覆盖的请求长度倍数。此次串行测量没有验证实际并发吞吐量。
 
@@ -27,7 +29,7 @@ FP8 减少了每个缓存元素所占的字节数。服务时延还包含模型�
 
 - 两组共用 [2 号 E4M3FN 正式结果](../results/member2_1215/01-local.json)。[输入副本](../results/service-run-dv6hinpb/input.json) 逐字节一致，SHA-256 为 `d355aad6d318a439d719d3a7c0f85ac2359053fdef4a952ed36a2725235d1281`。使用种子 42 生成的整数 Token 序列。服务各接收 3 条请求，无需按单层实验的层号或粒度重复。
 - 模型为 Qwen3-4B，BF16 权重。记录的预期快照为 `1cfa9a7208912126459214e8b04321603b3df60c`。运行时加载本地目录，未独立校验权重哈希。驱动 580.105.08，Python 3.12.3，服务端 PyTorch 2.13.0+cu130，Triton 3.7.1。详见[环境记录](../results/service-run-dv6hinpb/environment.txt)。
-- 两组各启一个服务，命令仅改变 KV 类型。固定 4,294,967,296 字节、块大小 16、最大长度 4608、TP=1，关闭前缀缓存和推测解码。实际后端均为 TRITON_ATTN，分别见 [BF16 日志](../results/service-run-dv6hinpb/bf16.log#L16) 和 [FP8 日志](../results/service-run-dv6hinpb/fp8.log#L17)。两者均设置 `VLLM_USE_FLASHINFER_SAMPLER=0`，日志第 33、34 行可核对。
+- 两组各启一个服务，命令仅改变 KV 类型。固定 4,294,967,296 字节、块大小 16、最大长度 4608、TP=1，关闭前缀缓存和推测解码。实际后端均为 TRITON_ATTN，分别见 [BF16 日志](../results/service-run-dv6hinpb/bf16.log#L16) 和 [FP8 日志](../results/service-run-dv6hinpb/fp8.log#L17)。两者均设置 `VLLM_USE_FLASHINFER_SAMPLER=0`，可在日志中搜索该变量核对。
 - 本机 HTTP 串行采集，temperature=0、ignore_eos=true。每个长度先完整预热一次，预热不计入统计。正式请求均生成 64 Token，首批均为 1 Token。18 轮回传输入 ID 与原输入逐一相同，APC 关闭，本地计算的输入 Token 数与提示长度一致。
 - 比较同一长度、同一轮次的 64 个输出 ID，在 512、2048、4096 三种长度下，每轮分别有 12、41、0 个位置相同。自回归生成可能在早期分歧后持续偏离。该计数只能描述输出差异，不能用来评价语义质量或替代 2 号的 Attention 误差。
 
@@ -60,11 +62,11 @@ python service01.py plan
 python service01.py run
 ~~~
 
-使用仓库中更新后的脚本。原测量通过临时 Python 包装函数指定 Triton 和先后顺序，并在终端设置 PATH 及采样开关。现已将这些设置写入脚本。每次运行创建新目录，原始 .sh 仅记录当时命令，包含绝对路径和已有的输出文件名，勿直接覆盖。新目录可用 `python audit_service01.py --folder results/新目录名` 复核。
+展示版默认按课程要求先 BF16、后 FP8。要复现本报告先 FP8、后 BF16 的顺序，请分别使用 `python service01.py plan --fp8-first` 和 `python service01.py run --fp8-first`。原测量通过临时 Python 包装函数指定 Triton 和先后顺序，并在终端设置 PATH 及采样开关。每次运行创建新目录，原始 .sh 仅记录当时命令，包含绝对路径和已有的输出文件名，勿直接覆盖。新目录可用 `python audit_service01.py --folder results/新目录名` 复核。
 
 | 过程 | 发现与处理 |
 |---|---|
 | 初次 BF16 启动 | 找不到 ninja。将独立服务环境 bin 放到 PATH 前端，确保编译子进程能找到工具。 |
 | BF16 采样编译 | FlashInfer 采样模块报 CUDA 编译器与头文件不兼容，关闭 FlashInfer 采样器后 BF16 成功。前两次报错依据现场终端记录，未随本次备份取得完整日志。 |
-| 默认后端的 FP8 启动 | [失败日志](../results/service-run-fcb8z8h3/fp8.log#L153) 显示 FlashInfer 的 FP8 预填充编译再次遇到头文件不兼容。该目录只有 BF16 完成，整目录排除在正式对照之外。 |
+| 默认后端的 FP8 启动 | [失败日志](../results/service-run-fcb8z8h3/fp8.log#L148) 显示 FlashInfer 的 FP8 预填充编译再次遇到头文件不兼容。该目录只有 BF16 完成，整目录排除在正式对照之外。 |
 | 正式对照 | 两组统一指定 TRITON_ATTN，保留相同采样设置，重新测量 FP8 和 BF16。仅采用 service-run-dv6hinpb 中的配对结果。 |

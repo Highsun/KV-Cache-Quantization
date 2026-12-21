@@ -1,4 +1,4 @@
-"""课程入口：运行本地 GPU 项目或采集单个 vLLM 配置。"""
+"""Qwen3-4B FP8 KV Cache 量化实验。01 测量本地算子，serve 采集 vLLM 服务。"""
 
 import argparse
 import json
@@ -17,16 +17,13 @@ from .inference_lab_tools import (
 )
 
 TARGET_REV = "1cfa9a7208912126459214e8b04321603b3df60c"
-DRAFT_REV = "c1899de289a04d12100db370d81485cdf75e47ca"
 
 
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("topic", choices=("01", "02", "03", "04", "05", "06", "serve"))
+    p.add_argument("topic", choices=("01", "serve"))
     p.add_argument("--model", default="./qwen3-4b", help="本地目标快照")
-    p.add_argument("--draft", default="./qwen3-0.6b", help="本地草稿快照")
     p.add_argument("--model-revision", default=TARGET_REV, help="记录实际目标快照")
-    p.add_argument("--draft-revision", default=DRAFT_REV, help="记录实际草稿快照")
     p.add_argument("--inputs", type=Path, help="请求 JSON 数组，或含 requests 的结果文件")
     p.add_argument("--output", type=Path, required=True, help="新建原始结果 JSON")
     p.add_argument("--tokens", type=int, default=64, help="每条生成长度")
@@ -43,7 +40,7 @@ def parser():
     return p
 
 
-def read_requests(path, tokenizer=None):
+def read_requests(path):
     payload = json.loads(path.read_text(encoding="utf-8"))
     if isinstance(payload, dict):
         if "requests" not in payload:
@@ -61,16 +58,11 @@ def read_requests(path, tokenizer=None):
         if isinstance(prompt, str):
             if not prompt:
                 raise ValueError(f"请求 {row['id']} 的文本 prompt 不能为空")
-            if tokenizer is not None:
-                prompt = tokenizer.encode(prompt, add_special_tokens=False)
         elif isinstance(prompt, list):
             if not prompt or any(type(t) is not int or t < 0 for t in prompt):
                 raise ValueError(f"请求 {row['id']} 的 Token 列表必须为非空非负整数")
         else:
             raise ValueError(f"请求 {row['id']} 的 prompt 必须是字符串或整数列表")
-        if tokenizer is not None and (not isinstance(prompt, list) or len(prompt) < 2
-                                      or any(type(t) is not int or t < 0 for t in prompt)):
-            raise ValueError(f"请求 {row['id']} 至少需要两个非负整数 Token")
         result.append({**row, "prompt": prompt})
     if len({row["id"] for row in result}) != len(result):
         raise ValueError("请求 id 重复")
@@ -94,11 +86,6 @@ def serve(args, out):
 
             stage = partial(progress, condition=row['id'], repeat=repeat)
 
-            if row.get("warmup") is not None:
-                trial["prefix_fill"] = {}
-                stage(phase="prefix_fill")
-                trial["prefix_fill"] = stream_completion(row["warmup"], 1, cache_salt=salt,
-                                                        partial=trial["prefix_fill"], **options)
             if repeat:
                 stage(phase="before_metrics")
                 trial["before"] = scrape_metrics(args.base_url)
@@ -146,35 +133,20 @@ def run(args, out):
     if args.topic == "serve":
         serve(args, out)
         return
-    from .decode_cases import decode_matrix, validate_topic_requests
-    from .kv_cases import lab01, lab02, lab03
+    from .kv_cases import lab01, query_check
 
-    if args.topic in {"01", "02"}:
-        from .kv_cases import query_check
-        lengths = {"01": (64, 512), "02": (35, 511)}[args.topic]
-        query_check(args.queries, [lengths[0] if args.smoke else lengths[1]])
-    elif args.topic in {"04", "05", "06"}:
-        validate_topic_requests(args.topic, read_requests(args.inputs))
+    query_check(args.queries, [64 if args.smoke else 512])
     out["environment"].update(environment())
     target = load_qwen(args.model)
     out["environment"].update(attention_backend=target.config._attn_implementation, dtype=str(target.dtype),
                               target_config_commit=getattr(target.config, "_commit_hash", None))
-    kernels = {"01": lab01, "02": lab02, "03": lab03}
-    if args.topic in kernels:
-        kernels[args.topic](target, args, out)
-        return
-    from transformers import AutoTokenizer
-
-    assistant = load_qwen(args.draft) if args.topic in {"04", "06"} else None
-    tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
-    requests = read_requests(args.inputs, tokenizer)
-    decode_matrix(args.topic, target, assistant, args, requests, out)
+    lab01(target, args, out)
 
 
 def main(argv=None):
     p = parser()
     args = p.parse_args(argv)
-    if args.topic in {"04", "05", "06", "serve"} and args.inputs is None:
+    if args.topic == "serve" and args.inputs is None:
         p.error("该实验需要 --inputs")
     if args.repeats < (1 if args.smoke else 3) or args.tokens < 1 or args.queries < 1:
         p.error("正式测量至少 3 轮；输出和 Query 数必须大于零")

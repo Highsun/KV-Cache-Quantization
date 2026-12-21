@@ -4,13 +4,23 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 .venv/
+.venv-review4/
+/source.zip
 .DS_Store
 .env
 
 # Local model snapshots and weights
 /qwen3-4b/
-/qwen3-0.6b/
 /models/
 *.safetensors
 *.pth
 *.pt
+
+# Private implementation checks and new local runs
+01-smoke-float8_e4m3fn.json
+01-smoke-float8_e5m2.json
+01-smoke-f41013d/
+/results/01-recheck-*.json
+/results/recheck-*/
+/review4/recheck-*/
+/report5/recheck-*/
