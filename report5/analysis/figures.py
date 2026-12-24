@@ -191,6 +191,47 @@ def latency(d):
                    "BoldCN","left" if val>0 else "right")
 
 
+def prefix_cost(d):
+    from retrieval import LABEL, HYBRID
+    data = rows("retrieval")
+    d.text(0, 11, "36 层缓存方案", 9.2, INK, "BoldCN")
+    d.text(101, 11, "前缀占用（MiB）", 9.2, INK, "BoldCN")
+    d.text(310, 11, "解码中位数（ms/Token）", 9.2, INK, "BoldCN")
+    d.line(0, 17, WIDTH, 17)
+    for i, m in enumerate(LABEL):
+        r = pick(data, dataset="basic", T=4096, mode=m)
+        y = 29 + 17*i + (4 if m in HYBRID else 0)
+        color = BLUE if m == "bf16" else ORANGE if m in HYBRID else SEA
+        if m == "recent":
+            d.line(0, y-12, WIDTH, y-12)
+        d.text(0, y+3.2, LABEL[m], 9.2, TEXT)
+        for x, value, maximum in ((101, int(r["prefix_bytes"])/2**20, 600),
+                                  (310, float(r["decode_ms_token_median"]), 55)):
+            d.rect(x, y-3.7, 150, 7.4, PALE)
+            d.rect(x, y-3.7, 150*value/maximum, 7.4, color)
+            d.text(x+196, y+3.2, f"{value:.2f}", 9.3, color, "BoldCN", "right")
+
+
+def block_kl(d):
+    from retrieval import LABEL, HYBRID
+    data = rows("retrieval")
+    d.text(0, 12, "BF16 留块", 9.2, INK, "BoldCN")
+    for i, (m, col) in enumerate(zip(HYBRID, (ORANGE, BLUE, SEA))):
+        d.text(0, 38+30*i, LABEL[m], 9.5, col, "BoldCN")
+    for j, t in enumerate((*LENGTHS, "all")):
+        x = 68 + j*112
+        d.text(x+49, 12, "合计 36 题" if t == "all" else f"{t} Token",
+               9.5, INK, "BoldCN", "center")
+        d.line(x, 18, x+98, 18, GRAY)
+        for i, (m, col) in enumerate(zip(HYBRID, (ORANGE, BLUE, SEA))):
+            value = 1000*float(pick(data, dataset="dense", T=t, mode=m)["kl"])
+            y = 32+30*i
+            d.text(x, y+1, f"{value:.3f}", 9.6, col, "BoldCN")
+            d.rect(x, y+6, 98, 5, PALE)
+            d.rect(x, y+6, value*98/24, 5, col)
+
+
+
 FIGURES={
     "01_attention":(heat,181,"不同层与长度下的 Attention 输出误差",
         "01-local.json 与 01-local-e5m2.json  ·  原始 Q/K/V  ·  相对 L2（%）  ·  36 个条件"),
@@ -199,7 +240,11 @@ FIGURES={
     "03_time":(timeplot,139,"完整读取耗时与同文件 BF16 基线之比",
         "01-local.json 与 01-local-e5m2.json  ·  同形状  ·  每组 9 个条件，先取每阶段 3 轮中位数再求比"),
     "04_service":(latency,131,"FP8 相对 BF16 的服务时延变化",
-        "service-run-dv6hinpb/{bf16,fp8}.json  ·  每格 3 轮中位数之比减 1  ·  负值表示更快")}
+        "service-run-dv6hinpb/{bf16,fp8}.json  ·  每格 3 轮中位数之比减 1  ·  负值表示更快"),
+    "05_prefix": (prefix_cost, 163, "36 层前缀的占用与每步解码时间",
+        "基础检索  ·  4096 Token  ·  每种方案 3 题  ·  两列各自从零起算，打包与打分单独计时"),
+    "06_blocks": (block_kl, 110, "相同存储预算下，选块策略对预测分布的影响",
+        "加测  ·  每种长度 12 题  ·  平均 KL（千分之一 nat），各列同一刻度，数值越小越接近 BF16")}
 
 
 def export():

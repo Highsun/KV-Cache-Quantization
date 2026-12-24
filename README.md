@@ -4,7 +4,7 @@
 
 算法分析与设计课程实验 01 · NVIDIA GeForce RTX 4090 D
 
-[实验报告 · 8 页 PDF](report5/Report.pdf) · [在线阅读](report5/Report.md) · [实验提案](report5/Proposal.pdf) · [量化实现](src/inference_labs/lab01_quant.py) · [复现实验](workflow.md)
+[实验报告 · 10 页 PDF](report5/Report.pdf) · [在线阅读](report5/Report.md) · [实验提案](report5/Proposal.pdf) · [量化实现](src/inference_labs/lab01_quant.py) · [复现实验](workflow.md)
 
 将 Attention 的键和值从 BF16 压缩到 FP8，能节省多少存储？按头缩放一定更准吗？读取和生成会更快吗？我们在真实 Qwen3-4B 层张量上比较了两种 FP8 格式与两种缩放粒度，又在固定 4 GiB 缓存池下测量了 vLLM 的服务表现。
 
