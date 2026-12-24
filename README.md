@@ -68,5 +68,6 @@ python -m pytest -m student tests/student/test_lab01.py review4/test_boundaries.
 | 3 号 · 服务对照 | [正式配对](results/service-run-dv6hinpb/) · [编译失败记录，已排除](results/service-run-fcb8z8h3/) |
 | 4 号 · 独立复核 | [手算与边界](review4/手算与测试记录.md) · [验收记录](review4/验收核对结果.md) · [独立复算](review4/recalculation.md) |
 | 5 号 · 分析与报告 | [分析脚本](report5/analysis/) · [图表](report5/figures/) · [统计表](report5/tables/) · [报告](report5/Report.pdf) |
+| 6 号 · 全层量化与混合精度 | [实验四、五与复现说明](experiments6/README.md) · [基础检索](results/member6_1224/basic/) · [相似编号与两跳检索](results/member6_1224/dense/) |
 
 [实验 01 题目契约](topics/01-kv-quantization.md)规定接口和验收标准。模型前向、张量提取、SDPA 参考路径、计时、服务采集与结果写入沿用课程框架。本组完成量化、边界测试、服务编排、数据复核和报告。展示版精简了公共入口，测量时的源码与证据保留在[固定快照](https://github.com/Highsun/KV-Cache-Quantization/tree/edd592a5565d1bd99045e8daf7009350f9c22c08)。
