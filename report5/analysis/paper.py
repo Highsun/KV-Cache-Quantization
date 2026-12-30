@@ -6,7 +6,7 @@ from pathlib import Path
 
 from docx import Document
 from docx.shared import Pt, RGBColor
-from docx.enum.text import WD_ALIGN_PARAGRAPH as Align
+from docx.enum.text import WD_ALIGN_PARAGRAPH as Align, WD_TAB_ALIGNMENT
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT, WD_ROW_HEIGHT_RULE
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -40,6 +40,8 @@ STYLES = {
     "ref": (9, 12.5, 1, "TR", "Song", "left"),
 }
 EAST = {"Song":"宋体", "Hei":"黑体", "Kai":"楷体"}
+WPS_FAMILIES = {"ShuS-SC.ttf": "书宋-简", "HYZhongJianHeiJ.ttf": "汉仪中简黑简",
+                "HYKaiTiJ.ttf": "汉仪楷体简"}
 
 
 def fonts():
@@ -52,6 +54,9 @@ def fonts():
         if not path:
             raise ValueError("请设置字体路径 KV_"+name.upper())
         pdfmetrics.registerFont(TTFont(name, path))
+        # 使用 WPS 随附的中文字体时，让 Word 与 PDF 使用相同字形。
+        if name in EAST and Path(path).name in WPS_FAMILIES:
+            EAST[name] = WPS_FAMILIES[Path(path).name]
 
 
 def el(name, **attrs):
@@ -74,7 +79,7 @@ def wrun(p, text, size, latin="TR", cn="Song"):
 def fmt(p, align, leading, before=0, after=0, indent=0):
     f = p.paragraph_format
     f.space_before, f.space_after = Pt(before), Pt(after)
-    f.line_spacing = Pt(leading)
+    f.line_spacing = Pt(leading) if leading is not None else 1.0
     f.first_line_indent = Pt(indent)
     f.widow_control = False
     f.keep_with_next = False
@@ -136,14 +141,15 @@ class Paper:
     def note(self,t):
         self.item("note",t)
 
-    def front(self,english,ab,kw,en,keys):
+    def front(self,english,members,ab,kw,en,keys):
         self.item("title", self.title,"# ")
         self.item("author", self.author)
-        self.item("aff", "（北京大学， 北京  100871）")
+        # 首页署名不参与实验结果表的编号。
+        self.tabular(["姓名", "学号", "主要分工"], members, [85, 73, 352], "ccl")
         self.item("abstract", "摘　要　"+ab)
         self.item("kw", "关键词　"+kw)
         self.item("etitle", english)
-        self.item("aff", "Algorithm Analysis and Design Project Team, Peking University, Beijing 100871, China")
+        self.item("aff", "Group 12, Algorithm Analysis and Design, Peking University")
         self.item("en", "Abstract   "+en)
         self.item("kw", "Key words   "+keys)
 
@@ -151,9 +157,12 @@ class Paper:
         self.nt += 1
         self.item("cap",f"表 {self.nt}　{title}")
         self.item("ecap",f"Table {self.nt}   {english}")
+        self.tabular(head, data, widths, align)
+
+    def tabular(self, head, data, widths, align):
         align = align or "l"+"c"*(len(head)-1)
         assert len(head)==len(align)==len(widths) and sum(widths)==WIDTH
-        data = [[str(x) for x in r] for r in [head]+data]
+        data = [[str(x) for x in r] for r in [head, *data]]
         self.blocks.append(("table",data,align,[W*x/WIDTH for x in widths]))
         def row(values):
             return "| "+" | ".join(values)+" |"
@@ -216,7 +225,7 @@ class Paper:
             self.put(L+W,39,"北京大学　2026 年 12 月",9,"TR","Song","right")
             self.put(L+W,51,"Qwen3-4B    /    RTX 4090 D",8.5,"TR","Song","right")
         else:
-            txt = self.title if page%2 else "算法分析与设计　　实验 01　　2026 年 12 月"
+            txt = self.title if page%2 else self.author
             self.put(L+W/2,45,txt,9,"TR","Song","center")
             self.put(L+W if page%2 else L,45,str(page),10,"TR","Song","right" if page%2 else "left")
         c.setLineWidth(.55)
@@ -317,8 +326,11 @@ class Paper:
                     image.save(stream,format="PNG")
                     stream.seek(0)
                 p = self.word.add_paragraph()
-                fmt(p,"center",height+2,4)
-                p.add_run().add_picture(stream,width=Pt(W-2))
+                # 固定行距会使 WPS 裁掉行内图片上方的图例。由图片决定行高。
+                fmt(p, "center", None, 6)
+                picture = p.add_run()
+                picture.font.size = Pt(1)
+                picture.add_picture(stream, width=Pt(W-2))
             else:
                 _,_,_,lat,cn,align = STYLES[kind]
                 if kind in ("heading","section","title"):
@@ -377,13 +389,27 @@ class Paper:
                 if v.tag in (qn("w:pBdr"),qn("w:spacing")):
                     pr.remove(v)
         sec.different_first_page_header_footer = True
-        for header,txt in ((sec.header,self.title+"     /     "),
-                           (sec.first_page_header,f"算法分析与设计   {self.label}                                      北京大学   2026 年 12 月")):
+        headers = [(sec.header, self.title, "odd"),
+                   (sec.first_page_header, f"算法分析与设计   {self.label}                                      北京大学   2026 年 12 月", "first")]
+        if not self.proposal:
+            self.word.settings.odd_and_even_pages_header_footer = True
+            headers.append((sec.even_page_header, self.author, "even"))
+        for header, txt, side in headers:
             par = header.paragraphs[0]
-            fmt(par,"center",16)
-            wrun(par,txt,9)
-            if txt.startswith(self.title):
+            if side == "first":
+                fmt(par,"center",16)
+                wrun(par,txt,9)
+            else:
+                fmt(par,"left",16)
+                par.style = "Normal"
+                tabs = par.paragraph_format.tab_stops
+                tabs.add_tab_stop(Pt(W/2), WD_TAB_ALIGNMENT.CENTER)
+                tabs.add_tab_stop(Pt(W), WD_TAB_ALIGNMENT.RIGHT)
+                if side == "odd":
+                    wrun(par, "\t"+txt+"\t", 9)
                 par._p.append(el("fldSimple",instr="PAGE"))
+                if side == "even":
+                    wrun(par, "\t"+txt, 9)
             bd = el("pBdr")
             bd.append(el("bottom",val="single",sz=5,space=4,color="222222"))
             par._p.get_or_add_pPr().append(bd)
